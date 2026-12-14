@@ -1,4 +1,4 @@
-// Same 18 rows as schema.sql: [id, title, year, director, runtime, subgenre, rating, synopsis]
+
 var HUES = [0,200,210,190,10,330,120,260,220,30,20,240,350,40,280,320,50,170];
 var M = [
 [1,"Psycho",1960,"Alfred Hitchcock",109,"Slasher",8.5,"A woman on the run stops at a quiet motel run by a shy young man and his domineering mother."],
