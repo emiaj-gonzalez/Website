@@ -1,5 +1,4 @@
-// Run CryptDB locally at http://localhost:8000
-// Usage:  node serve.js      Stop: Ctrl+C
+
 
 const http = require("http");
 const fs = require("fs");
@@ -29,7 +28,7 @@ const server = http.createServer((req, res) => {
   const urlPath = decodeURIComponent(req.url.split("?")[0]);
   let filePath = path.join(ROOT, urlPath === "/" ? "index.html" : urlPath);
 
-  // Block requests that try to leave the project folder
+
   if (!filePath.startsWith(ROOT)) {
     res.writeHead(403);
     return res.end("Forbidden");
@@ -42,7 +41,7 @@ const server = http.createServer((req, res) => {
     }
     res.writeHead(200, {
       "Content-Type": TYPES[path.extname(filePath).toLowerCase()] || "application/octet-stream",
-      "Cache-Control": "no-store" // edits show up on refresh
+      "Cache-Control": "no-store"
     });
     res.end(data);
   });
@@ -60,7 +59,7 @@ server.on("error", (err) => {
 server.listen(PORT, () => {
   const url = `http://localhost:${PORT}`;
   console.log(`CryptDB is running at ${url}  (Ctrl+C to stop)`);
-  // Open the browser (Windows / Mac / Linux)
+
   const cmd = process.platform === "win32" ? `start ${url}`
             : process.platform === "darwin" ? `open ${url}`
             : `xdg-open ${url}`;
