@@ -1,4 +1,4 @@
--- Horror movie database (SQLite / MySQL friendly)
+-- Horror movie database 
 
 CREATE TABLE movies (
   id            INTEGER PRIMARY KEY,
