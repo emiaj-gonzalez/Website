@@ -1,0 +1,58 @@
+-- Horror movie database (SQLite / MySQL friendly)
+
+CREATE TABLE movies (
+  id            INTEGER PRIMARY KEY,
+  title         VARCHAR(120) NOT NULL,
+  release_year  INTEGER      NOT NULL,
+  director      VARCHAR(80)  NOT NULL,
+  runtime_min   INTEGER      NOT NULL,
+  subgenre      VARCHAR(40)  NOT NULL,
+  imdb_rating   DECIMAL(3,1) NOT NULL CHECK (imdb_rating BETWEEN 0 AND 10),
+  synopsis      TEXT
+);
+
+CREATE TABLE user_ratings (
+  id        INTEGER PRIMARY KEY,
+  movie_id  INTEGER NOT NULL REFERENCES movies(id),
+  score     INTEGER NOT NULL CHECK (score BETWEEN 1 AND 10),
+  rated_at  TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO movies (id, title, release_year, director, runtime_min, subgenre, imdb_rating, synopsis) VALUES
+(1,  'Psycho', 1960, 'Alfred Hitchcock', 109, 'Slasher', 8.5, 'A woman on the run stops at a quiet motel run by a shy young man and his domineering mother.'),
+(2,  'Alien', 1979, 'Ridley Scott', 117, 'Sci-Fi Horror', 8.5, 'The crew of a mining ship answers a distress call and brings something deadly aboard.'),
+(3,  'The Shining', 1980, 'Stanley Kubrick', 146, 'Psychological', 8.4, 'A winter caretaker and his family are snowed in at a hotel that wants him to stay.'),
+(4,  'The Thing', 1982, 'John Carpenter', 109, 'Sci-Fi Horror', 8.2, 'Researchers in Antarctica find an organism that imitates whoever it kills.'),
+(5,  'The Exorcist', 1973, 'William Friedkin', 122, 'Supernatural', 8.1, 'A mother seeks help from two priests when her young daughter changes in terrifying ways.'),
+(6,  'Rosemary''s Baby', 1968, 'Roman Polanski', 137, 'Psychological', 8.0, 'A pregnant woman suspects her friendly neighbors have plans for her unborn child.'),
+(7,  'Nosferatu', 1922, 'F. W. Murnau', 94, 'Gothic', 7.9, 'A real-estate clerk travels to Transylvania to close a deal with a strange count.'),
+(8,  'Get Out', 2017, 'Jordan Peele', 104, 'Social Thriller', 7.8, 'A young man meets his girlfriend''s family and senses something deeply wrong.'),
+(9,  'Let the Right One In', 2008, 'Tomas Alfredson', 114, 'Vampire', 7.8, 'A bullied boy befriends the strange new girl next door, who only comes out at night.'),
+(10, 'Night of the Living Dead', 1968, 'George A. Romero', 96, 'Zombie', 7.8, 'Strangers barricade themselves in a farmhouse as the dead rise outside.'),
+(11, 'Halloween', 1978, 'John Carpenter', 91, 'Slasher', 7.7, 'On Halloween night, an escaped patient returns to the town where he first killed.'),
+(12, 'The Conjuring', 2013, 'James Wan', 112, 'Supernatural', 7.5, 'Paranormal investigators help a family terrorized by a dark presence in their farmhouse.'),
+(13, 'A Nightmare on Elm Street', 1984, 'Wes Craven', 91, 'Slasher', 7.4, 'Teenagers are stalked in their dreams by a scarred man with a bladed glove.'),
+(14, 'The Texas Chain Saw Massacre', 1974, 'Tobe Hooper', 83, 'Slasher', 7.4, 'Friends on a road trip stumble onto a house of cannibals in rural Texas.'),
+(15, 'Hereditary', 2018, 'Ari Aster', 127, 'Psychological', 7.3, 'After a family death, a household begins to uncover disturbing secrets about its past.'),
+(16, 'Suspiria', 1977, 'Dario Argento', 99, 'Supernatural', 7.3, 'An American dancer joins a European ballet academy hiding a sinister secret.'),
+(17, 'Midsommar', 2019, 'Ari Aster', 148, 'Folk Horror', 7.1, 'A grieving woman joins her boyfriend at a Swedish midsummer festival that turns sinister.'),
+(18, 'The Babadook', 2014, 'Jennifer Kent', 94, 'Psychological', 6.8, 'A widowed mother and her son are haunted by a creature from a children''s book.');
+
+-- Sample queries
+-- Top rated first
+SELECT title, release_year, imdb_rating FROM movies ORDER BY imdb_rating DESC;
+
+-- Slashers only
+SELECT title, director FROM movies WHERE subgenre = 'Slasher' ORDER BY release_year;
+
+-- Search by title
+SELECT * FROM movies WHERE title LIKE '%night%';
+
+-- Average rating by subgenre
+SELECT subgenre, ROUND(AVG(imdb_rating), 1) AS avg_rating, COUNT(*) AS films
+FROM movies GROUP BY subgenre ORDER BY avg_rating DESC;
+
+-- Community score for a film
+SELECT m.title, ROUND(AVG(r.score), 1) AS user_score
+FROM movies m JOIN user_ratings r ON r.movie_id = m.id
+GROUP BY m.id;

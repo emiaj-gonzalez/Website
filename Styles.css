@@ -1,0 +1,72 @@
+/* IMDb-style palette: black, charcoal panels, signature yellow */
+:root{
+  --bg:#000;
+  --header:#121212;
+  --panel:#1a1a1a;
+  --line:#2e2e2e;
+  --text:#fff;
+  --mute:rgba(255,255,255,.7);
+  --yellow:#f5c518;
+  --link:#5799ef;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 Roboto,Arial,sans-serif}
+input,select,button{font:inherit;color:var(--text)}
+:focus-visible{outline:2px solid var(--yellow);outline-offset:2px}
+
+/* Header */
+header{background:var(--header);padding:10px 20px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.logo{background:var(--yellow);color:#000;font-weight:700;font-size:22px;padding:0 10px;border-radius:4px;line-height:32px}
+.search{flex:1;min-width:200px;max-width:560px}
+input[type=search]{width:100%;padding:8px 12px;background:#fff;color:#000;border:1px solid #fff;border-radius:4px}
+button,select{background:transparent;border:1px solid var(--line);padding:7px 12px;border-radius:4px;cursor:pointer}
+select{background:var(--panel)}
+button:hover,select:hover{border-color:var(--yellow);color:var(--yellow)}
+.on{background:var(--yellow);border-color:var(--yellow);color:#000}
+.on:hover{color:#000}
+
+/* Layout */
+main{max-width:1180px;margin:0 auto;padding:24px 20px 50px}
+.section-title{font-size:28px;font-weight:700;margin:0 0 6px;padding-left:12px;border-left:4px solid var(--yellow);line-height:1.2}
+.intro{color:var(--mute);margin:0 0 18px;max-width:65ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0}
+.bar label,.mute{color:var(--mute)}
+.bar .sp{flex:1}
+
+/* SQL query box */
+.query{background:var(--panel);border-left:4px solid var(--yellow);padding:10px 14px;margin-bottom:20px;font:13px/1.5 Consolas,Menlo,monospace;overflow-x:auto;white-space:pre;border-radius:0 4px 4px 0}
+.query .k{color:var(--yellow);font-weight:700}
+
+/* Movie cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid transparent;border-radius:6px;overflow:hidden;cursor:pointer;text-align:left;padding:0;display:flex;flex-direction:column}
+.card:hover{border-color:var(--yellow)}
+.poster{aspect-ratio:2/3;display:flex;flex-direction:column;justify-content:flex-end;padding:12px;position:relative}
+.poster .t{font-size:20px;font-weight:700;line-height:1.15;text-shadow:0 2px 8px #000}
+.poster .y{color:var(--mute);font-size:13px;margin-top:4px}
+.rank{position:absolute;top:0;left:0;background:rgba(0,0,0,.75);color:var(--yellow);font-weight:500;padding:4px 9px;font-size:14px;border-radius:0 0 6px 0}
+.wl{position:absolute;top:0;right:0;background:var(--yellow);color:#000;font-weight:500;padding:4px 9px;font-size:13px;border-radius:0 0 0 6px}
+/* Poster images (fall back to the gradient if the file is missing) */
+.poster{overflow:hidden}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.poster.has-img .t,.poster.has-img .y{display:none}
+#dImg{float:right;width:140px;margin:0 0 12px 16px;border-radius:4px}
+#dImg[hidden]{display:none}
+.meta{padding:10px 12px;display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.star{color:var(--yellow);font-weight:700}
+.empty{padding:40px 0;color:var(--mute)}
+
+/* Detail popup */
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;max-width:680px;width:calc(100% - 28px);padding:0}
+dialog::backdrop{background:rgba(0,0,0,.8)}
+.dh{padding:22px 22px 12px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:32px;font-weight:700;line-height:1.1;margin:0 0 6px}
+.db{padding:16px 22px 22px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:14px 0}
+.facts dt{color:var(--yellow);font-weight:500}
+.facts dd{margin:0}
+.rate{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0 14px}
+.rate button{padding:5px 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+
+footer{max-width:1180px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:14px}

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>horroflix – Horror Movie Database</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div class="logo">Horroflix</div>
+  <div class="search"><input id="q" type="search" placeholder="Search by title or director" aria-label="Search movies"></div>
+  <button id="wlBtn" aria-pressed="false">Watchlist (<span id="wlN">0</span>)</button>
+</header>
+
+<main>
+  <h1 class="section-title">Top horror films</h1>
+  <p class="intro">18 best horror films</p>
+
+  <div class="bar">
+    <label for="sub">Subgenre</label>
+    <select id="sub"></select>
+    <label for="sort">Sort by</label>
+    <select id="sort">
+      <option value="rating">Highest rated</option>
+      <option value="year_new">Newest first</option>
+      <option value="year_old">Oldest first</option>
+      <option value="runtime">Longest runtime</option>
+      <option value="title">Title A–Z</option>
+    </select>
+    <span class="sp"></span>
+    <span class="mute" id="count"></span>
+  </div>
+
+  <div class="query" id="query" aria-label="Equivalent SQL query"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+
+<dialog id="dlg">
+  <div class="dh"><h2 id="dT"></h2><div class="mute" id="dS"></div></div>
+  <div class="db">
+    <img id="dImg" alt="" hidden onerror="this.hidden=true">
+    <p id="dP"></p>
+    <dl class="facts" id="dF"></dl>
+    <div><strong>Your rating</strong> <span class="mute" id="dR"></span></div>
+    <div class="rate" id="dRate"></div>
+    <div class="row"><button id="dWl"></button><button id="dClose">Close</button></div>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
